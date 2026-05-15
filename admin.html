@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Mi Gatito Portfolio</title>
+  <link rel="stylesheet" href="css/pixel.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="admin-save-banner">
+    <span>💾 Los cambios se guardan automaticamente. Cuando termines, ve a <strong>Ajustes</strong> y descarga el ZIP para actualizar tu proyecto.</span>
+  </div>
+  <button class="admin-mobile-toggle" id="mobileToggle">☰</button>
+  <div class="admin-overlay" id="adminOverlay"></div>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-sidebar-header">
+        <h2>🐱 Admin Panel</h2>
+        <p>Gestiona tu gatito</p>
+      </div>
+      <ul class="admin-nav">
+        <li class="admin-nav-item">
+          <a href="#" class="admin-nav-link active" data-section="cat-profile">
+            <span class="admin-nav-icon">🐾</span>
+            Perfil del Gato
+          </a>
+        </li>
+        <li class="admin-nav-item">
+          <a href="#" class="admin-nav-link" data-section="gallery">
+            <span class="admin-nav-icon">📸</span>
+            Galeria
+          </a>
+        </li>
+        <li class="admin-nav-item">
+          <a href="#" class="admin-nav-link" data-section="projects">
+            <span class="admin-nav-icon">🎮</span>
+            Proyectos
+          </a>
+        </li>
+        <li class="admin-nav-item">
+          <a href="#" class="admin-nav-link" data-section="stats">
+            <span class="admin-nav-icon">📊</span>
+            Estadisticas
+          </a>
+        </li>
+        <li class="admin-nav-item">
+          <a href="#" class="admin-nav-link" data-section="about">
+            <span class="admin-nav-icon">📝</span>
+            Acerca de
+          </a>
+        </li>
+        <li class="admin-nav-item">
+          <a href="#" class="admin-nav-link" data-section="social">
+            <span class="admin-nav-icon">🔗</span>
+            Redes Sociales
+          </a>
+        </li>
+        <li class="admin-nav-item">
+          <a href="#" class="admin-nav-link" data-section="music">
+            <span class="admin-nav-icon">🎵</span>
+            Musica
+          </a>
+        </li>
+        <li class="admin-nav-item">
+          <a href="#" class="admin-nav-link" data-section="settings">
+            <span class="admin-nav-icon">⚙️</span>
+            Ajustes
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-header">
+        <h1 id="sectionTitle">Perfil del Gato</h1>
+        <div>
+          <button class="pixel-btn pixel-btn-small" id="previewBtn" onclick="window.open('index.html', '_blank')">
+            👁 Vista Previa
+          </button>
+        </div>
+      </div>
+
+      <section class="admin-section active" id="section-cat-profile">
+        <h2 class="pixel-section-title">Informacion Principal</h2>
+        <div class="admin-form-group">
+          <label class="pixel-label">Avatar del Gato</label>
+          <div class="admin-image-upload" id="avatarUpload">
+            <div class="upload-placeholder">
+              <span>🐱</span>
+              <p>Click para subir avatar</p>
+            </div>
+          </div>
+          <input type="file" id="avatarInput" accept="image/*" hidden>
+        </div>
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label class="pixel-label">Nombre</label>
+            <input type="text" class="pixel-input" id="catName" placeholder="Nombre de tu gato">
+          </div>
+          <div class="admin-form-group">
+            <label class="pixel-label">Titulo</label>
+            <input type="text" class="pixel-input" id="catTitle" placeholder="El Rey de la Casa">
+          </div>
+        </div>
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label class="pixel-label">Raza</label>
+            <input type="text" class="pixel-input" id="catBreed" placeholder="Raza del gato">
+          </div>
+          <div class="admin-form-group">
+            <label class="pixel-label">Edad</label>
+            <input type="text" class="pixel-input" id="catAge" placeholder="2 anos">
+          </div>
+        </div>
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label class="pixel-label">Cumpleanos</label>
+            <input type="text" class="pixel-input" id="catBirthday" placeholder="15 de Mayo">
+          </div>
+          <div class="admin-form-group">
+            <label class="pixel-label">Comida Favorita</label>
+            <input type="text" class="pixel-input" id="catFood" placeholder="Salmon">
+          </div>
+        </div>
+        <div class="admin-form-group">
+          <label class="pixel-label">Personalidad</label>
+          <textarea class="pixel-input" id="catPersonality" placeholder="Describe la personalidad de tu gato..."></textarea>
+        </div>
+        <div class="admin-form-group">
+          <label class="pixel-label">Juguete Favorito</label>
+          <input type="text" class="pixel-input" id="catToy" placeholder="Raton de juguete">
+        </div>
+        <div class="admin-form-group">
+          <label class="pixel-label">Dato Curioso</label>
+          <textarea class="pixel-input" id="catFunFact" placeholder="Un dato divertido sobre tu gato..."></textarea>
+        </div>
+        <div class="admin-form-group">
+          <label class="pixel-label">Estado de Comisiones</label>
+          <select class="pixel-input" id="catStatus">
+            <option value="available">Disponible</option>
+            <option value="busy">Ocupado</option>
+            <option value="closed">Cerrado</option>
+          </select>
+        </div>
+        <div class="admin-form-group">
+          <label class="pixel-label">Nota de Comisiones</label>
+          <input type="text" class="pixel-input" id="catCommissionNote" placeholder="Nota adicional sobre comisiones">
+        </div>
+        <button class="pixel-btn pixel-btn-success" id="saveProfile">💾 Guardar Perfil</button>
+      </section>
+
+      <section class="admin-section" id="section-gallery">
+        <h2 class="pixel-section-title">Galeria de Fotos</h2>
+        <div class="admin-form-group">
+          <label class="pixel-label">Subir Fotos</label>
+          <div class="admin-image-upload" id="galleryUpload">
+            <div class="upload-placeholder">
+              <span>📸</span>
+              <p>Click para subir fotos</p>
+              <small>(Puedes seleccionar multiples)</small>
+            </div>
+          </div>
+          <input type="file" id="galleryInput" accept="image/*" multiple hidden>
+        </div>
+        <div class="admin-form-group">
+          <label class="pixel-label">Titulo de la foto</label>
+          <input type="text" class="pixel-input" id="galleryTitle" placeholder="Titulo para las fotos seleccionadas">
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </section>
+
+      <section class="admin-section" id="section-projects">
+        <h2 class="pixel-section-title">Proyectos / Aventuras</h2>
+        <div class="admin-form-group">
+          <button class="pixel-btn pixel-btn-success" id="addProject">+ Nuevo Proyecto</button>
+        </div>
+        <div id="projectsList"></div>
+      </section>
+
+      <section class="admin-section" id="section-stats">
+        <h2 class="pixel-section-title">Estadisticas del Gato</h2>
+        <div class="admin-stats-list" id="statsList"></div>
+        <div class="mt-20">
+          <button class="pixel-btn pixel-btn-success" id="addStat">+ Nueva Estadistica</button>
+        </div>
+        <div class="mt-20">
+          <button class="pixel-btn" id="saveStats">💾 Guardar Estadisticas</button>
+        </div>
+      </section>
+
+      <section class="admin-section" id="section-about">
+        <h2 class="pixel-section-title">Acerca de</h2>
+        <div class="admin-form-group">
+          <label class="pixel-label">Biografia</label>
+          <textarea class="pixel-input" id="aboutBio" placeholder="Escribe una biografia divertida..." style="min-height: 150px;"></textarea>
+        </div>
+        <div class="admin-form-group">
+          <label class="pixel-label">Software / Habilidades</label>
+          <div class="admin-tag-input" id="softwareInput">
+            <input type="text" id="softwareTagInput" placeholder="Escribe y presiona Enter...">
+          </div>
+        </div>
+        <div class="admin-form-group">
+          <label class="pixel-label">Proceso / Rutina Diaria</label>
+          <textarea class="pixel-input" id="aboutProcess" placeholder="Describe la rutina diaria de tu gato..."></textarea>
+        </div>
+        <div class="admin-form-group">
+          <label class="pixel-label">Actualmente Aprendiendo</label>
+          <input type="text" class="pixel-input" id="aboutLearning" placeholder="Que esta aprendiendo tu gato?">
+        </div>
+        <div class="admin-form-group">
+          <label class="pixel-label">Disponible para:</label>
+          <div class="admin-checkbox-group" id="availableFor">
+            <label class="admin-checkbox-item">
+              <input type="checkbox" value="Siestas"> Siestas
+            </label>
+            <label class="admin-checkbox-item">
+              <input type="checkbox" value="Jugar"> Jugar
+            </label>
+            <label class="admin-checkbox-item">
+              <input type="checkbox" value="Acariciar"> Acariciar
+            </label>
+            <label class="admin-checkbox-item">
+              <input type="checkbox" value="Regalitos"> Regalitos
+            </label>
+            <label class="admin-checkbox-item">
+              <input type="checkbox" value="Fotos"> Fotos
+            </label>
+            <label class="admin-checkbox-item">
+              <input type="checkbox" value="Abrazos"> Abrazos
+            </label>
+          </div>
+        </div>
+        <button class="pixel-btn" id="saveAbout">💾 Guardar Acerca de</button>
+      </section>
+
+      <section class="admin-section" id="section-social">
+        <h2 class="pixel-section-title">Redes Sociales</h2>
+        <div class="admin-social-links">
+          <div class="admin-social-item">
+            <label>Email</label>
+            <input type="email" class="pixel-input" id="socialEmail" placeholder="correo@ejemplo.com">
+          </div>
+          <div class="admin-social-item">
+            <label>Instagram</label>
+            <input type="text" class="pixel-input" id="socialInstagram" placeholder="@tu_gato">
+          </div>
+          <div class="admin-social-item">
+            <label>ArtStation</label>
+            <input type="text" class="pixel-input" id="socialArtstation" placeholder="artstation.com/tu_gato">
+          </div>
+          <div class="admin-social-item">
+            <label>Discord</label>
+            <input type="text" class="pixel-input" id="socialDiscord" placeholder="discord.gg/tu_server">
+          </div>
+        </div>
+        <div class="mt-20">
+          <button class="pixel-btn" id="saveSocial">💾 Guardar Redes</button>
+        </div>
+      </section>
+
+      <section class="admin-section" id="section-music">
+        <h2 class="pixel-section-title">Musica de Fondo</h2>
+        <div class="admin-form-group">
+          <label class="pixel-label">Activar musica</label>
+          <div class="admin-checkbox-group">
+            <label class="admin-checkbox-item">
+              <input type="checkbox" id="musicEnabled"> Musica activada al cargar
+            </label>
+          </div>
+        </div>
+        <div class="admin-form-group">
+          <label class="pixel-label">Archivo de musica (max 6MB)</label>
+          <div class="admin-image-upload" id="musicUpload">
+            <div class="upload-placeholder">
+              <span>🎵</span>
+              <p id="musicUploadText">Click para subir musica</p>
+              <small>MP3, OGG, WAV - Maximo 6MB</small>
+            </div>
+          </div>
+          <input type="file" id="musicInput" accept="audio/*" hidden>
+        </div>
+        <div class="admin-form-group">
+          <label class="pixel-label">Volumen</label>
+          <input type="range" id="musicVolume" min="0" max="100" value="30" style="width: 100%; accent-color: var(--pixel-accent);">
+          <p class="text-muted" style="font-size: 8px; margin-top: 4px;" id="musicVolumeLabel">30%</p>
+        </div>
+        <button class="pixel-btn" id="saveMusic">💾 Guardar Musica</button>
+      </section>
+
+      <section class="admin-section" id="section-settings">
+        <h2 class="pixel-section-title">Ajustes</h2>
+        <div class="pixel-card mb-20">
+          <h3 class="mb-10" style="font-size: 11px; color: var(--pixel-accent);">Como Publicar Cambios</h3>
+          <p class="text-muted mb-20" style="font-size: 9px; line-height: 2.2;">
+            1. Edita todo lo que quieras en el panel admin<br>
+            2. Los cambios se guardan automaticamente en tu navegador<br>
+            3. Cuando termines, presiona <strong>"Descargar ZIP"</strong><br>
+            4. Extrae el ZIP en tu carpeta del proyecto (reemplaza todo)<br>
+            5. Ejecuta: <strong>git add . && git commit -m "update" && git push</strong>
+          </p>
+        </div>
+        <div class="pixel-card mb-20">
+          <h3 class="mb-10" style="font-size: 11px; color: var(--pixel-success);">Exportar Proyecto Completo</h3>
+          <p class="text-muted mb-20" style="font-size: 9px;">Descarga un ZIP con index.html + carpeta assets/ con todas las fotos. Hazlo solo cuando termines de editar.</p>
+          <button class="pixel-btn pixel-btn-success" id="exportData">📦 Descargar ZIP</button>
+        </div>
+        <div class="pixel-card mb-20">
+          <h3 class="mb-10" style="font-size: 11px; color: var(--pixel-warning);">Importar Datos</h3>
+          <p class="text-muted mb-20" style="font-size: 9px;">Carga datos desde un archivo JSON.</p>
+          <input type="file" id="importInput" accept=".json" hidden>
+          <button class="pixel-btn pixel-btn-warning" id="importBtn">📂 Importar JSON</button>
+        </div>
+        <div class="pixel-card">
+          <h3 class="mb-10" style="font-size: 11px; color: #e63946;">Zona de Peligro</h3>
+          <p class="text-muted mb-20" style="font-size: 9px;">Esto eliminara todos los datos. Esta accion no se puede deshacer.</p>
+          <button class="pixel-btn pixel-btn-danger" id="resetData">🗑 Resetear Todo</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
